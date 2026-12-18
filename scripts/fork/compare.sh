@@ -44,4 +44,6 @@ for f in agents/*.md; do
   if [[ ! -f $HOME/.claude/agents/$n ]]; then echo "  agent not installed: $n"; stale=1
   elif ! diff -q <(grep -v '^model: *claude-' "$f") "$HOME/.claude/agents/$n" >/dev/null; then echo "  agent differs: $n"; stale=1; fi
 done
+if ! diff -rq docs "$HOME/.agents/docs" >/dev/null 2>&1; then echo "  docs differ or missing: ~/.agents/docs"; stale=1; fi
+if ! cmp -s README.md "$HOME/.agents/README.md"; then echo "  README differs or missing: ~/.agents/README.md"; stale=1; fi
 ((stale)) && echo "run scripts/fork/install-claude.sh to sync" || echo "installed copies match"

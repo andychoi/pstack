@@ -14,7 +14,7 @@ no `poteto-agent` and `poteto-mode` falls back to `general-purpose` delegates.
 | Path | What |
 |---|---|
 | `FORK.md` | This file |
-| `scripts/fork/install-claude.sh` | Installs skills to `~/.agents/skills` (with `~/.claude/skills` links) and agents to `~/.claude/agents`, dropping any Cursor `model:` slug |
+| `scripts/fork/install-claude.sh` | Installs skills to `~/.agents/skills` (with `~/.claude/skills` links) and agents to `~/.claude/agents`, dropping any Cursor `model:` slug. Also copies `docs/` and `README.md` to `~/.agents/`, so the skills' `../../docs/...` links (poteto-help's guide pages, the Claude Code adapter) resolve |
 | `scripts/fork/compare.sh` | Benchmarks the fork: commits behind backnotprop, files Cursor ships that the fork lacks, installed copies that differ |
 
 Keep fork edits in new files. Changing upstream files makes every sync a merge conflict; when a change to an

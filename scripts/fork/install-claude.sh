@@ -4,6 +4,7 @@
 #   skills/<name>/  -> ~/.agents/skills/<name>/   (the folder `npx skills add` uses)
 #                      ~/.claude/skills/<name>    symlink to ../../.agents/skills/<name>
 #   agents/*.md     -> ~/.claude/agents/*.md      (`npx skills add` never installs these)
+#   docs/, README.md -> ~/.agents/                 (targets of the skills' ../../ links)
 #
 # Usage: scripts/fork/install-claude.sh [--dry-run] [--agents-only]
 set -euo pipefail
@@ -56,4 +57,16 @@ for d in "$repo"/skills/*/; do
   fi
 done
 ((dry)) || echo "skills $(ls -d "$repo"/skills/*/ | wc -l | tr -d ' ') synced to $agents_home"
+
+# Skills link to ../../docs/... and ../../README.md (poteto-help: guide pages, Claude Code adapter).
+# From ~/.agents/skills/<name>/ those resolve to ~/.agents/docs and ~/.agents/README.md.
+agents_root=$(dirname "$agents_home")
+run rsync -a --delete "$repo/docs/" "$agents_root/docs/"
+readme="$agents_root/README.md"
+if [[ -e $readme ]] && ! grep -q 'pstack' "$readme"; then
+  echo "skip: $readme exists and is not pstack's (left as is)" >&2
+else
+  run cp "$repo/README.md" "$readme"
+fi
+((dry)) || echo "docs   synced to $agents_root/docs, README.md to $readme"
 echo "New agents appear in a running Claude Code session's agent list; restart if they do not."
